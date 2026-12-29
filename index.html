@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe5">
+<meta name="description" content="A gentle personal pregnancy companion.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Little Wildflower</title>
+<style>
+:root{--cream:#f7f1e8;--ink:#465b49;--sage:#dfe8d8;--pink:#f4dce1;--lilac:#e9e1f3;--peach:#f4e0d1;--gold:#f6ebc9;--white:#fffdf9;--muted:#8b8174;--line:#e9e0d4;--green:#779477}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:18px 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 14px}
+h1{font-family:Georgia,serif;font-size:27px;margin:0;color:#526b50;font-weight:normal}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.flower{font-size:34px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(7deg)}}
+.hero{border-radius:24px;padding:20px;background:linear-gradient(130deg,#e2eadb,#f3e2e5 55%,#eee5f4);position:relative;overflow:hidden}
+.hero:after{content:"✿  ✧  ❀  ✧  ✿";position:absolute;right:12px;top:12px;color:#fff9;font-size:24px;letter-spacing:7px;transform:rotate(12deg)}
+.eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#63775f}
+.big{font:normal 38px Georgia,serif;margin:9px 0 3px;color:#526b50}
+.sub{font-size:13px;color:#687966}.progress{height:10px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin:15px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8eaa87,#d39ba8);border-radius:20px;transition:width .4s}
+.card{background:var(--white);border:1px solid var(--line);border-radius:21px;padding:17px;margin-top:14px;box-shadow:0 5px 18px #6b56300a}
+h2{font:normal 21px Georgia,serif;margin:0 0 13px;color:#526b50}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+input,textarea,button{font:inherit}input[type=date],input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffefa;color:var(--ink);font-size:15px}
+textarea{min-height:85px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{border-radius:18px;padding:14px;min-height:132px}.tile h3{margin:0 0 7px;font-size:14px;font-weight:600}.tile .count{font:normal 28px Georgia,serif;margin:5px 0}.tile p{font-size:11px;margin:0;color:#756e65}
+.water{background:#e1efed}.vit{background:#f6ebca}.fruit{background:#f4e0d6}.mood{background:#eae3f4}
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px}.controls button,.btn{border:0;border-radius:999px;padding:9px 13px;background:#789477;color:white;font-size:13px;cursor:pointer}.controls button.secondary,.btn.secondary{background:#eee9e1;color:#526b50}
+.check{display:flex;gap:9px;align-items:center;font-size:14px}.check input{accent-color:#789477;width:18px;height:18px}
+.moods{display:flex;justify-content:space-between;gap:5px}.moods button{border:1px solid transparent;background:#f2edf4;border-radius:13px;padding:9px;font-size:22px}.moods button.selected{border-color:#9a86b2;background:#e8def2}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#938777;font:italic 14px Georgia,serif;padding:22px 0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8eaa87;outline-offset:2px}
+@media(max-width:370px){.big{font-size:32px}.grid{gap:8px}.tile{padding:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Little Wildflower</h1><div class="kicker">YOUR LITTLE PREGNANCY JOURNAL</div></div><div class="flower" aria-hidden="true">🌼</div></header>
+<section class="hero">
+<div class="eyebrow">A little love is growing</div>
+<div class="big" id="gestation">Your journey starts here</div>
+<div class="sub" id="trimester">Your first-trimester journey</div>
+<div class="progress"><span id="pregProgress"></span></div>
+<div class="sub" id="dueText">Add your estimated due date below</div>
+<label for="dueDate">Change estimated due date</label>
+<input type="date" id="dueDate">
+<p class="note">Your dating scan may adjust this estimate. You can update it here at any time.</p>
+</section>
+
+<section class="card">
+<h2>Today's little steps 🌿</h2>
+<div class="grid">
+<div class="tile water"><h3>💧 Water garden</h3><div class="count"><span id="waterCount">0</span> / 8</div><p>Glasses today</p><div class="controls"><button class="secondary" data-change="water,-1">−</button><button data-change="water,1">+ Add glass</button></div></div>
+<div class="tile vit"><h3>💊 Vitamins</h3><div class="count" id="vitStatus">Not yet</div><p>Daily vitamin reminder</p><div class="controls"><label class="check"><input type="checkbox" id="vitCheck"> Taken today</label></div></div>
+<div class="tile fruit"><h3>🍓 Five a day</h3><div class="count"><span id="fruitCount">0</span> / 5</div><p>Fruit & vegetable portions</p><div class="controls"><button class="secondary" data-change="fruit,-1">−</button><button data-change="fruit,1">+ Add portion</button></div></div>
+<div class="tile mood"><h3>🦋 Daily mood</h3><div class="count" id="moodFace">💕</div><p>How are you feeling?</p><div class="controls"><button class="secondary" onclick="document.getElementById('moodArea').scrollIntoView({behavior:'smooth'})">Choose mood</button></div></div>
+</div>
+</section>
+
+<section class="card" id="moodArea">
+<h2>How are you feeling? 🌷</h2>
+<div class="moods" id="moods">
+<button type="button" data-mood="🥰">🥰</button><button type="button" data-mood="😊">😊</button><button type="button" data-mood="😴">😴</button><button type="button" data-mood="🥺">🥺</button><button type="button" data-mood="🤢">🤢</button><button type="button" data-mood="😔">😔</button>
+</div>
+<label for="notes">A little note for today</label>
+<textarea id="notes" placeholder="Thoughts, symptoms, little milestones..."></textarea>
+<p class="note">Your daily entries are saved in this browser on this device. They are not uploaded to the website.</p>
+</section>
+<section class="card">
+<h2>Your journey, one day at a time ✨</h2>
+<p class="note">A gentle reminder: you don't have to do everything perfectly. This is a personal wellbeing journal, not medical advice. Follow your midwife's guidance for vitamins, fluids and nutrition.</p>
+<button class="btn secondary" id="exportBtn">Download my journal backup</button>
+</section>
+<div class="footer">Growing a little love every day · 🌸</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const KEY='little-wildflower-v1';
+let data={due:'',days:{}};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function current(){if(!data.days[today()])data.days[today()]={water:0,fruit:0,vit:false,mood:'💕',notes:''};return data.days[today()];}
+function render(){
+ const due=data.due||'';$('dueDate').value=due;
+ const remaining=due?Math.round((new Date(due+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000):null;
+ const elapsed=280-remaining, valid=remaining>=0&&remaining<=280;
+ if(!due){$('gestation').textContent='Add your due date';$('trimester').textContent='Your pregnancy journey';} else if(valid){const w=Math.floor(elapsed/7),d=elapsed%7;$('gestation').textContent=`${w} weeks + ${d} days`;$('trimester').textContent=w<13?'Your first-trimester journey':w<27?'Your second-trimester journey':'Your third-trimester journey';}
+ else {$('gestation').textContent=remaining<0?'Due date has passed':'Check your due date';$('trimester').textContent='Your pregnancy journey';}
+ $('pregProgress').style.width=due?Math.max(0,Math.min(100,elapsed/280*100))+'%':'0%';
+ $('dueText').textContent=due?'Estimated due date: '+new Date(due+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Add your estimated due date below';
+ const t=current();$('waterCount').textContent=t.water;$('fruitCount').textContent=t.fruit;$('vitCheck').checked=t.vit;$('vitStatus').textContent=t.vit?'Taken ✓':'Not yet';$('moodFace').textContent=t.mood;$('notes').value=t.notes||'';
+ document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===t.mood));
+}
+$('dueDate').addEventListener('change',e=>{data.due=e.target.value||'';save();render();});
+document.querySelectorAll('[data-change]').forEach(b=>b.addEventListener('click',()=>{const [key,delta]=b.dataset.change.split(',');const t=current();t[key]=Math.max(0,Math.min(key==='water'?8:5,t[key]+Number(delta)));save();render();}));
+$('vitCheck').addEventListener('change',e=>{current().vit=e.target.checked;save();render();});
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{current().mood=b.dataset.mood;save();render();}));
+$('notes').addEventListener('input',e=>{current().notes=e.target.value;save();});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='little-wildflower-backup.json';a.click();URL.revokeObjectURL(a.href);});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
