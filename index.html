@@ -1,108 +1,381 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6efe5">
-<meta name="description" content="A gentle personal pregnancy companion.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Little Wildflower</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191522">
+<title>The Moonlit Mother</title>
 <style>
-:root{--cream:#f7f1e8;--ink:#465b49;--sage:#dfe8d8;--pink:#f4dce1;--lilac:#e9e1f3;--peach:#f4e0d1;--gold:#f6ebc9;--white:#fffdf9;--muted:#8b8174;--line:#e9e0d4;--green:#779477}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:18px 15px 40px}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 14px}
-h1{font-family:Georgia,serif;font-size:27px;margin:0;color:#526b50;font-weight:normal}
-.kicker{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
-.flower{font-size:34px;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px) rotate(7deg)}}
-.hero{border-radius:24px;padding:20px;background:linear-gradient(130deg,#e2eadb,#f3e2e5 55%,#eee5f4);position:relative;overflow:hidden}
-.hero:after{content:"✿  ✧  ❀  ✧  ✿";position:absolute;right:12px;top:12px;color:#fff9;font-size:24px;letter-spacing:7px;transform:rotate(12deg)}
-.eyebrow{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#63775f}
-.big{font:normal 38px Georgia,serif;margin:9px 0 3px;color:#526b50}
-.sub{font-size:13px;color:#687966}.progress{height:10px;background:#ffffffa8;border-radius:20px;overflow:hidden;margin:15px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8eaa87,#d39ba8);border-radius:20px;transition:width .4s}
-.card{background:var(--white);border:1px solid var(--line);border-radius:21px;padding:17px;margin-top:14px;box-shadow:0 5px 18px #6b56300a}
-h2{font:normal 21px Georgia,serif;margin:0 0 13px;color:#526b50}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
-input,textarea,button{font:inherit}input[type=date],input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffefa;color:var(--ink);font-size:15px}
-textarea{min-height:85px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.tile{border-radius:18px;padding:14px;min-height:132px}.tile h3{margin:0 0 7px;font-size:14px;font-weight:600}.tile .count{font:normal 28px Georgia,serif;margin:5px 0}.tile p{font-size:11px;margin:0;color:#756e65}
-.water{background:#e1efed}.vit{background:#f6ebca}.fruit{background:#f4e0d6}.mood{background:#eae3f4}
-.controls{display:flex;gap:8px;align-items:center;margin-top:12px}.controls button,.btn{border:0;border-radius:999px;padding:9px 13px;background:#789477;color:white;font-size:13px;cursor:pointer}.controls button.secondary,.btn.secondary{background:#eee9e1;color:#526b50}
-.check{display:flex;gap:9px;align-items:center;font-size:14px}.check input{accent-color:#789477;width:18px;height:18px}
-.moods{display:flex;justify-content:space-between;gap:5px}.moods button{border:1px solid transparent;background:#f2edf4;border-radius:13px;padding:9px;font-size:22px}.moods button.selected{border-color:#9a86b2;background:#e8def2}
-.note{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#938777;font:italic 14px Georgia,serif;padding:22px 0}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8eaa87;outline-offset:2px}
-@media(max-width:370px){.big{font-size:32px}.grid{gap:8px}.tile{padding:11px}}
+:root {
+ --bg:#191522;--card:#282132;--card2:#33283d;
+ --purple:#a98ac2;--pink:#d5a4bd;--cream:#eee4e9;
+ --muted:#b9aaba;--gold:#d9c49b;--line:#514158;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#40304b,#191522 65%);
+ color:var(--cream);font-family:Georgia,serif;
+ min-height:100vh;
+}
+button,input,textarea{font:inherit}
+main{max-width:650px;margin:auto;padding:15px 15px 40px}
+header{text-align:center;padding:23px 5px 15px}
+.flower{font-size:38px;color:var(--pink);animation:float 4s ease-in-out infinite}
+h1{font-size:34px;font-weight:normal;margin:8px 0;color:#ead8ed}
+.subtitle{font-size:13px;color:var(--muted);font-style:italic}
+@keyframes float{50%{transform:translateY(-7px) rotate(8deg)}}
+@keyframes twinkle{50%{opacity:.3;transform:scale(.8)}}
+h2{font-size:20px;font-weight:normal;color:#e5c8e4;margin:0 0 14px}
+h3{font-weight:normal;color:var(--gold);font-size:16px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:12px 0}
+nav button{flex:1;min-width:70px;font-size:12px;padding:11px 5px}
+button{
+ background:var(--card2);color:var(--cream);
+ border:1px solid var(--line);border-radius:12px;
+ padding:10px;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+button.active,.primary{background:#61466d;border-color:var(--purple)}
+.panel{
+ background:linear-gradient(145deg,#30263a,#241e2e);
+ border:1px solid var(--line);border-radius:19px;
+ padding:18px;margin:12px 0;
+ box-shadow:0 8px 22px #09060f55;
+}
+.muted{color:var(--muted);font-size:13px}
+.big{font-size:32px;color:var(--pink);margin:9px 0}
+.progress{height:9px;background:#17121f;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#80609d,#e0a9c7);transition:width .5s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1c1725;padding:14px;border-radius:14px;border:1px solid var(--line)}
+.stat strong{display:block;font-size:22px;color:var(--pink);font-weight:normal;margin:7px 0}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,textarea{
+ width:100%;background:#191522;color:white;
+ border:1px solid var(--line);border-radius:10px;padding:11px;
+}
+textarea{min-height:130px;resize:vertical}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1}
+.tab{display:none}.tab.show{display:block}
+.check{display:flex;align-items:center;gap:10px;margin:15px 0}
+.check input{width:20px;height:20px;accent-color:#b38bc9}
+.flowers{font-size:24px;letter-spacing:5px;margin:10px 0}
+.quote{font-style:italic;color:#d8bedc;line-height:1.6}
+.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#191522;border-radius:4px;font-size:12px;color:var(--muted);line-height:1.5}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px 5px;color:var(--muted);font-size:12px}
+@media(max-width:400px){h1{font-size:29px}.panel{padding:14px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>Little Wildflower</h1><div class="kicker">YOUR LITTLE PREGNANCY JOURNAL</div></div><div class="flower" aria-hidden="true">🌼</div></header>
-<section class="hero">
-<div class="eyebrow">A little love is growing</div>
-<div class="big" id="gestation">Your journey starts here</div>
-<div class="sub" id="trimester">Your first-trimester journey</div>
-<div class="progress"><span id="pregProgress"></span></div>
-<div class="sub" id="dueText">Add your estimated due date below</div>
-<label for="dueDate">Change estimated due date</label>
-<input type="date" id="dueDate">
-<p class="note">Your dating scan may adjust this estimate. You can update it here at any time.</p>
+
+<header>
+ <div class="flower">🥀 ✧ 🌙 ✧ 🥀</div>
+ <h1>The Moonlit Mother</h1>
+ <div class="subtitle">A little magic growing every day</div>
+ <p class="muted">Your personal pregnancy sanctuary</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showTab('home',this)">🌙 Home</button>
+ <button onclick="showTab('care',this)">🌿 Daily care</button>
+ <button onclick="showTab('journey',this)">🥀 Journey</button>
+ <button onclick="showTab('journal',this)">📖 Journal</button>
+ <button onclick="showTab('settings',this)">⚙ Settings</button>
+</nav>
+
+<section id="home" class="tab show">
+ <div class="panel">
+  <h2>✧ Your little moonbeam ✧</h2>
+  <div class="muted">Your pregnancy journey</div>
+  <div class="big" id="week">Set your due date 🌙</div>
+  <div class="muted" id="trimester">Your journey begins here.</div>
+  <div class="progress"><div class="bar" id="pregBar"></div></div>
+  <div class="muted" id="pregDays">280 days of a beautiful journey</div>
+  <p class="muted" id="dueText">Your due date will appear here.</p>
+ </div>
+
+ <div class="grid">
+  <div class="stat">💧 Water<strong id="waterHome">0 / 8</strong><span class="muted">glasses</span></div>
+  <div class="stat">💊 Vitamins<strong id="vitHome">Not yet</strong><span class="muted">today</span></div>
+  <div class="stat">🍓 Five a day<strong id="fruitHome">0 / 5</strong><span class="muted">portions</span></div>
+  <div class="stat">✨ Daily goals<strong id="goalsHome">0 / 3</strong><span class="muted">completed</span></div>
+ </div>
+
+ <div class="panel">
+  <h2>🥀 A little reminder</h2>
+  <p class="quote" id="quote">You are growing something wonderful. Be gentle with yourself.</p>
+  <div style="text-align:center;font-size:24px;margin-top:12px">✧ 🥀 ✧</div>
+ </div>
 </section>
 
-<section class="card">
-<h2>Today's little steps 🌿</h2>
-<div class="grid">
-<div class="tile water"><h3>💧 Water garden</h3><div class="count"><span id="waterCount">0</span> / 8</div><p>Glasses today</p><div class="controls"><button class="secondary" data-change="water,-1">−</button><button data-change="water,1">+ Add glass</button></div></div>
-<div class="tile vit"><h3>💊 Vitamins</h3><div class="count" id="vitStatus">Not yet</div><p>Daily vitamin reminder</p><div class="controls"><label class="check"><input type="checkbox" id="vitCheck"> Taken today</label></div></div>
-<div class="tile fruit"><h3>🍓 Five a day</h3><div class="count"><span id="fruitCount">0</span> / 5</div><p>Fruit & vegetable portions</p><div class="controls"><button class="secondary" data-change="fruit,-1">−</button><button data-change="fruit,1">+ Add portion</button></div></div>
-<div class="tile mood"><h3>🦋 Daily mood</h3><div class="count" id="moodFace">💕</div><p>How are you feeling?</p><div class="controls"><button class="secondary" onclick="document.getElementById('moodArea').scrollIntoView({behavior:'smooth'})">Choose mood</button></div></div>
-</div>
+<section id="care" class="tab">
+ <div class="panel">
+  <h2>💧 Your water garden</h2>
+  <div class="big"><span id="waterCount">0</span> glasses</div>
+  <div class="flowers" id="waterFlowers">○ ○ ○ ○ ○ ○ ○ ○</div>
+  <div class="progress"><div class="bar" id="waterBar"></div></div>
+  <div class="actions">
+   <button class="primary" onclick="changeWater(1)">＋ Add glass</button>
+   <button onclick="changeWater(-1)">− Remove</button>
+  </div>
+  <label>Daily glass goal</label>
+  <input id="waterGoal" type="number" min="1" max="30" value="8" onchange="saveGoal()">
+ </div>
+
+ <div class="panel">
+  <h2>💊 Your vitamin ritual</h2>
+  <label class="check">
+   <input type="checkbox" id="vitCheck" onchange="toggleVitamin()">
+   I've taken my vitamins today
+  </label>
+  <p class="muted">One little tick for looking after yourself.</p>
+  <div style="font-size:25px">🕯️ ✧ 🌿 ✧ 🕯️</div>
+ </div>
+
+ <div class="panel">
+  <h2>🍓 Five a day garden</h2>
+  <div class="big"><span id="fruitCount">0</span> / 5</div>
+  <div class="flowers" id="fruitFlowers">♡ ♡ ♡ ♡ ♡</div>
+  <div class="progress"><div class="bar" id="fruitBar"></div></div>
+  <div class="actions">
+   <button class="primary" onclick="changeFruit(1)">＋ Add portion</button>
+   <button onclick="changeFruit(-1)">− Remove</button>
+  </div>
+  <label>What have you eaten today?</label>
+  <input id="fruitNote" placeholder="e.g. strawberries, carrots...">
+  <button style="margin-top:9px;width:100%" onclick="saveNote()">Save food note</button>
+ </div>
 </section>
 
-<section class="card" id="moodArea">
-<h2>How are you feeling? 🌷</h2>
-<div class="moods" id="moods">
-<button type="button" data-mood="🥰">🥰</button><button type="button" data-mood="😊">😊</button><button type="button" data-mood="😴">😴</button><button type="button" data-mood="🥺">🥺</button><button type="button" data-mood="🤢">🤢</button><button type="button" data-mood="😔">😔</button>
-</div>
-<label for="notes">A little note for today</label>
-<textarea id="notes" placeholder="Thoughts, symptoms, little milestones..."></textarea>
-<p class="note">Your daily entries are saved in this browser on this device. They are not uploaded to the website.</p>
+<section id="journey" class="tab">
+ <div class="panel">
+  <h2>🌙 Your pregnancy journey</h2>
+  <div class="big" id="journeyWeek">Your journey awaits</div>
+  <p id="journeyInfo" class="muted">Enter your due date in Settings.</p>
+  <div class="progress"><div class="bar" id="journeyBar"></div></div>
+ </div>
+ <div class="panel">
+  <h2>🥀 Pregnancy milestones</h2>
+  <div id="milestones" class="muted">Your milestones will appear here.</div>
+ </div>
+ <div class="panel">
+  <h2>🌸 Your growing flower</h2>
+  <div id="growingFlower" style="font-size:75px;text-align:center">🌱</div>
+  <p class="quote" style="text-align:center">Every week brings a new little bloom.</p>
+ </div>
 </section>
-<section class="card">
-<h2>Your journey, one day at a time ✨</h2>
-<p class="note">A gentle reminder: you don't have to do everything perfectly. This is a personal wellbeing journal, not medical advice. Follow your midwife's guidance for vitamins, fluids and nutrition.</p>
-<button class="btn secondary" id="exportBtn">Download my journal backup</button>
+
+<section id="journal" class="tab">
+ <div class="panel">
+  <h2>📖 Your pregnancy journal</h2>
+  <p class="muted">A little space for memories, thoughts and special moments.</p>
+  <label>Today's entry</label>
+  <textarea id="journalEntry" placeholder="Dear little one..."></textarea>
+  <button class="primary" style="width:100%;margin-top:10px" onclick="saveJournal()">Save my entry</button>
+  <p id="journalSaved" class="muted"></p>
+ </div>
+ <div class="panel">
+  <h2>✨ Your memories</h2>
+  <div id="journalHistory" class="muted">Your saved entries will appear here.</div>
+ </div>
 </section>
-<div class="footer">Growing a little love every day · 🌸</div>
+
+<section id="settings" class="tab">
+ <div class="panel">
+  <h2>⚙ Your settings</h2>
+  <label>Estimated due date</label>
+  <input type="date" id="dueInput">
+  <button class="primary" style="width:100%;margin-top:10px" onclick="saveDue()">Save due date</button>
+  <p class="muted">Use the estimated due date given by your midwife or calculated from your pregnancy dates.</p>
+ </div>
+
+ <div class="panel">
+  <h2>🔔 Gentle reminders</h2>
+  <label>Daily reminder time</label>
+  <input type="time" id="reminderTime" value="09:00">
+  <label class="check">
+   <input type="checkbox" id="reminderOn">
+   Enable daily reminder
+  </label>
+  <button class="primary" style="width:100%" onclick="saveReminder()">Save reminders</button>
+  <button style="width:100%;margin-top:8px" onclick="enableNotifications()">Allow notifications</button>
+  <p id="reminderStatus" class="muted">Notifications require browser permission. Keep the app open for reminders.</p>
+ </div>
+
+ <div class="panel">
+  <h2>🖤 Your privacy</h2>
+  <p class="muted">Your entries are stored in your browser on this device. They are not sent to an account.</p>
+  <button onclick="exportData()" style="width:100%">Download my data backup</button>
+ </div>
+</section>
+
+<footer>
+ Made with moonlight and love 🥀<br>
+ The Moonlit Mother · Your private little sanctuary
+</footer>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const KEY='little-wildflower-v1';
-let data={due:'',days:{}};
-try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')};}catch(e){}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));}
-function current(){if(!data.days[today()])data.days[today()]={water:0,fruit:0,vit:false,mood:'💕',notes:''};return data.days[today()];}
-function render(){
- const due=data.due||'';$('dueDate').value=due;
- const remaining=due?Math.round((new Date(due+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000):null;
- const elapsed=280-remaining, valid=remaining>=0&&remaining<=280;
- if(!due){$('gestation').textContent='Add your due date';$('trimester').textContent='Your pregnancy journey';} else if(valid){const w=Math.floor(elapsed/7),d=elapsed%7;$('gestation').textContent=`${w} weeks + ${d} days`;$('trimester').textContent=w<13?'Your first-trimester journey':w<27?'Your second-trimester journey':'Your third-trimester journey';}
- else {$('gestation').textContent=remaining<0?'Due date has passed':'Check your due date';$('trimester').textContent='Your pregnancy journey';}
- $('pregProgress').style.width=due?Math.max(0,Math.min(100,elapsed/280*100))+'%':'0%';
- $('dueText').textContent=due?'Estimated due date: '+new Date(due+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'Add your estimated due date below';
- const t=current();$('waterCount').textContent=t.water;$('fruitCount').textContent=t.fruit;$('vitCheck').checked=t.vit;$('vitStatus').textContent=t.vit?'Taken ✓':'Not yet';$('moodFace').textContent=t.mood;$('notes').value=t.notes||'';
- document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===t.mood));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaults={
+ due:'',water:{},vitamins:{},fruit:{},notes:{},
+ journal:{},goal:8,reminderOn:false,time:'09:00'
+};
+let data;
+try{
+ data={...defaults,...JSON.parse(localStorage.getItem('moonlitMother')||'{}')};
+}catch(e){data={...defaults}}
+function save(){
+ localStorage.setItem('moonlitMother',JSON.stringify(data));
+ render();
 }
-$('dueDate').addEventListener('change',e=>{data.due=e.target.value||'';save();render();});
-document.querySelectorAll('[data-change]').forEach(b=>b.addEventListener('click',()=>{const [key,delta]=b.dataset.change.split(',');const t=current();t[key]=Math.max(0,Math.min(key==='water'?8:5,t[key]+Number(delta)));save();render();}));
-$('vitCheck').addEventListener('change',e=>{current().vit=e.target.checked;save();render();});
-document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{current().mood=b.dataset.mood;save();render();}));
-$('notes').addEventListener('input',e=>{current().notes=e.target.value;save();});
-$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='little-wildflower-backup.json';a.click();URL.revokeObjectURL(a.href);});
+function count(obj){return Number(obj[today()]||0)}
+function setCount(obj,n){obj[today()]=n}
+function showTab(id,btn){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ if(id==='journal')renderJournal();
+}
+function pregnancy(){
+ if(!data.due)return null;
+ const due=new Date(data.due+'T12:00:00');
+ if(isNaN(due))return null;
+ const now=new Date();now.setHours(12,0,0,0);
+ const start=new Date(due);start.setDate(start.getDate()-280);
+ const elapsed=Math.floor((now-start)/86400000);
+ return {due,elapsed,week:Math.floor(elapsed/7)+1,day:((elapsed%7)+7)%7};
+}
+function render(){
+ const w=count(data.water),f=count(data.fruit);
+ const goal=Number(data.goal)||8;
+ const v=!!data.vitamins[today()];
+ document.getElementById('waterHome').textContent=w+' / '+goal;
+ document.getElementById('vitHome').textContent=v?'Taken ✓':'Not yet';
+ document.getElementById('fruitHome').textContent=f+' / 5';
+ document.getElementById('goalsHome').textContent=
+ ((w>=goal?1:0)+(v?1:0)+(f>=5?1:0))+' / 3';
+ document.getElementById('waterCount').textContent=w;
+ document.getElementById('waterFlowers').textContent=
+ Array.from({length:Math.min(goal,16)},(_,i)=>i<w?'●':'○').join(' ');
+ document.getElementById('waterBar').style.width=Math.min(100,w/goal*100)+'%';
+ document.getElementById('fruitCount').textContent=f;
+ document.getElementById('fruitFlowers').textContent=
+ Array.from({length:5},(_,i)=>i<f?'♥':'♡').join(' ');
+ document.getElementById('fruitBar').style.width=Math.min(100,f/5*100)+'%';
+ document.getElementById('waterGoal').value=goal;
+ document.getElementById('vitCheck').checked=v;
+ document.getElementById('fruitNote').value=data.notes[today()]||'';
+ const p=pregnancy();
+ if(p){
+  const days=Math.max(0,Math.min(280,p.elapsed));
+  const week=Math.max(1,p.week);
+  document.getElementById('week').textContent=
+   p.elapsed<0?'Your journey is nearly here':`Week ${week}, day ${p.day}`;
+  document.getElementById('trimester').textContent=
+   week<=13?'First trimester ✧':week<=27?'Second trimester ✧':'Third trimester ✧';
+  document.getElementById('pregBar').style.width=days/280*100+'%';
+  document.getElementById('pregDays').textContent=days+' of 280 days';
+  document.getElementById('dueText').textContent='Due '+p.due.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('journeyWeek').textContent=`Week ${week} + ${p.day} days`;
+  document.getElementById('journeyInfo').textContent=
+   Math.max(0,280-p.elapsed)+' estimated days until your due date.';
+  document.getElementById('journeyBar').style.width=days/280*100+'%';
+  document.getElementById('growingFlower').textContent=
+   week<8?'🌱':week<14?'🌿':week<20?'🌷':week<28?'🌸':week<36?'🥀':'💐';
+  document.getElementById('milestones').textContent=
+   week<12?'Early pregnancy: booking appointments and your dating scan may be coming up.':
+   week<20?'Your pregnancy is progressing. Your midwife can guide you through upcoming checks and scans.':
+   week<25?'Around this stage, the 20-week screening scan is commonly offered.':
+   week<37?'Your baby is continuing to grow. Keep attending your antenatal appointments.':
+   'You are in the final weeks. Speak to your maternity team about birth plans and signs of labour.';
+ }else{
+  document.getElementById('week').textContent='Set your due date 🌙';
+  document.getElementById('trimester').textContent='Your journey begins here.';
+  document.getElementById('pregBar').style.width='0%';
+  document.getElementById('pregDays').textContent='280 days of a beautiful journey';
+  document.getElementById('dueText').textContent='Your due date will appear here.';
+  document.getElementById('journeyWeek').textContent='Your journey awaits';
+  document.getElementById('journeyInfo').textContent='Enter your due date in Settings.';
+  document.getElementById('journeyBar').style.width='0%';
+  document.getElementById('milestones').textContent='Your milestones will appear here.';
+  document.getElementById('growingFlower').textContent='🌱';
+ }
+}
+function changeWater(n){setCount(data.water,Math.max(0,count(data.water)+n));save()}
+function changeFruit(n){setCount(data.fruit,Math.max(0,count(data.fruit)+n));save()}
+function toggleVitamin(){data.vitamins[today()]=document.getElementById('vitCheck').checked;save()}
+function saveGoal(){data.goal=Math.max(1,Math.min(30,Number(document.getElementById('waterGoal').value)||8));save()}
+function saveNote(){data.notes[today()]=document.getElementById('fruitNote').value;save();alert('Food note saved 🌸')}
+function saveDue(){
+ data.due=document.getElementById('dueInput').value;
+ save();alert('Your due date has been saved 🌙');
+}
+function saveJournal(){
+ const val=document.getElementById('journalEntry').value.trim();
+ if(!val)return;
+ data.journal[today()]=val;save();
+ document.getElementById('journalSaved').textContent='Your memory has been saved 🖤';
+ renderJournal();
+}
+function renderJournal(){
+ const entries=Object.entries(data.journal||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+ document.getElementById('journalHistory').innerHTML=entries.length?
+ entries.map(([date,entry])=>`<div style="padding:10px 0;border-bottom:1px solid #514158"><strong>${date}</strong><p></p></div>`).join(''):
+ 'Your saved entries will appear here.';
+ const blocks=document.querySelectorAll('#journalHistory p');
+ entries.forEach((e,i)=>blocks[i].textContent=e[1]);
+ document.getElementById('journalEntry').value=data.journal[today()]||'';
+}
+function saveReminder(){
+ data.time=document.getElementById('reminderTime').value;
+ data.reminderOn=document.getElementById('reminderOn').checked;
+ save();
+ document.getElementById('reminderStatus').textContent=
+ 'Settings saved. Keep the app open for reminders.';
+}
+async function enableNotifications(){
+ if(!('Notification'in window)){
+  document.getElementById('reminderStatus').textContent='Notifications are not supported by this browser.';
+  return;
+ }
+ const permission=await Notification.requestPermission();
+ document.getElementById('reminderStatus').textContent=
+ permission==='granted'?'Notifications allowed! Keep the app open for reminders.':'Notifications not enabled.';
+}
+let lastReminder='';
+setInterval(()=>{
+ if(!data.reminderOn||!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=new Date(),hm=now.toTimeString().slice(0,5),key=today()+hm;
+ if(hm===data.time&&lastReminder!==key){
+  lastReminder=key;
+  new Notification('The Moonlit Mother 🥀',{
+   body:'A gentle reminder: water, vitamins and a little fruit or veg today?'
+  });
+ }
+},15000);
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='moonlit-mother-backup.json';a.click();
+ URL.revokeObjectURL(url);
+}
+document.getElementById('dueInput').value=data.due||'';
+document.getElementById('reminderTime').value=data.time||'09:00';
+document.getElementById('reminderOn').checked=!!data.reminderOn;
+document.getElementById('quote').textContent=[
+ 'You are growing something wonderful. Be gentle with yourself.',
+ 'Even the darkest night gives way to a beautiful dawn.',
+ 'Small moments of care are magic too.',
+ 'Your journey is yours. Take it one day at a time.'
+][new Date().getDate()%4];
 render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>
